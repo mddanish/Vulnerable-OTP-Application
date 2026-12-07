@@ -63,8 +63,8 @@ func newLab10(env Env) http.Handler {
 		pid := env.PlayerID(r)
 		lv := env.Level(pid, id)
 		code := otp.SecureNumeric(6)
-		env.Set(pid, id, lv, "otp", code)        // OTP issued to the requester (self)
-		env.Set(pid, id, lv, "otp_owner", self)  // which account it was issued for
+		env.Set(pid, id, lv, "otp", code)       // OTP issued to the requester (self)
+		env.Set(pid, id, lv, "otp_owner", self) // which account it was issued for
 		env.Deliver(pid, "email", self, "Reset your password", "Your reset code is "+code)
 		http.Redirect(w, r, "/lab/"+id+"/", http.StatusSeeOther)
 	})

@@ -1,8 +1,8 @@
 # Vulnerable OTP Application v2 — Requirements Document
 
-**Version**: 1.3
+**Version**: 1.4
 **Date**: 2026-12-07
-**Status**: Draft
+**Status**: Delivered — all three phases implemented (labs L-01–L-14)
 
 ---
 

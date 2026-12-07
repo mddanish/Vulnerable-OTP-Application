@@ -45,9 +45,11 @@ func (s *Server) SetLevel(pid int64, lab, level string) {
 func (s *Server) Get(pid int64, lab, level, key string) (string, bool) {
 	return s.store.SGet(pid, lab, level, key)
 }
-func (s *Server) Set(pid int64, lab, level, key, value string) { s.store.SSet(pid, lab, level, key, value) }
-func (s *Server) Del(pid int64, lab, level, key string)        { s.store.SDel(pid, lab, level, key) }
-func (s *Server) ResetLab(pid int64, lab string)               { s.store.SResetLab(pid, lab) }
+func (s *Server) Set(pid int64, lab, level, key, value string) {
+	s.store.SSet(pid, lab, level, key, value)
+}
+func (s *Server) Del(pid int64, lab, level, key string) { s.store.SDel(pid, lab, level, key) }
+func (s *Server) ResetLab(pid int64, lab string)        { s.store.SResetLab(pid, lab) }
 
 func (s *Server) Deliver(pid int64, channel, recipient, subject, body string) {
 	s.store.Deliver(pid, channel, recipient, subject, body)

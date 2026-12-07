@@ -106,12 +106,6 @@ func newLab12(env Env) http.Handler {
 	return mux
 }
 
-func l12Sign(user string) string {
-	mac := hmac.New(sha256.New, l12Key)
-	mac.Write([]byte(user))
-	return user + "." + hex.EncodeToString(mac.Sum(nil))
-}
-
 func l12Verify(v string) (string, bool) {
 	i := strings.LastIndex(v, ".")
 	if i < 0 {

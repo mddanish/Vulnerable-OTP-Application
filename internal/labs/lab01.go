@@ -19,9 +19,9 @@ func init() {
 		Summary: "The login flow trusts the client to report whether the OTP step passed. Reach the account page without the real code.",
 		Levels:  []string{Low, Medium, High, Impossible},
 		Hints: map[string][]string{
-			Low:    {"Watch what the server stores before it compares your code.", "Does a wrong code still let you reach /account?"},
-			Medium: {"Look at every field the verify form submits.", "The server honours a field the UI never shows. Add verified=true."},
-			High:   {"Read the failure response carefully.", "It hands you a next-step URL with a trust parameter. Follow it."},
+			Low:        {"Watch what the server stores before it compares your code.", "Does a wrong code still let you reach /account?"},
+			Medium:     {"Look at every field the verify form submits.", "The server honours a field the UI never shows. Add verified=true."},
+			High:       {"Read the failure response carefully.", "It hands you a next-step URL with a trust parameter. Follow it."},
 			Impossible: {"Nothing client-side flips the auth state here."},
 		},
 		Source: map[string]string{
