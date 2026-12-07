@@ -1,6 +1,6 @@
 # Vulnerable OTP Application v2 — Requirements Document
 
-**Version**: 1.2
+**Version**: 1.3
 **Date**: 2026-12-07
 **Status**: Draft
 
@@ -38,6 +38,8 @@ A rewrite of the original PHP OTP-bypass lab as a self-contained Go training pla
 - **FR-09**: A fake inbox / fake phone page shows delivered email and SMS OTPs and magic links per player.
 - **FR-10**: Players can reset their own lab state. The admin can reset all state.
 - **FR-11**: An admin panel provides player list, ban/delete, scoreboard reset, hint-cost settings and invite-code management.
+- **FR-13**: The admin can export the scoreboard as CSV at the end of an event, then reset it for the next event. Scores do not persist across events.
+- **FR-14**: Walkthroughs for each lab and level are published as Markdown in `docs/walkthroughs/`. They are not shown in the app.
 
 ### 4.2 Labs
 
@@ -62,11 +64,11 @@ A rewrite of the original PHP OTP-bypass lab as a self-contained Go training pla
 
 | Phase | Scope |
 |-------|-------|
-| Phase 1 (MVP) | Full platform (FR-01 to FR-11), Docker image, and labs L-01 to L-05 |
+| Phase 1 (MVP) | Full platform (FR-01 to FR-11, FR-13), Docker image, and labs L-01 to L-05 |
 | Phase 2 | Labs L-06 to L-10 |
 | Phase 3 | Labs L-11 to L-14 |
 
-Each phase delivers its labs at all four difficulty levels, with hints, flags and source views.
+Each phase delivers its labs at all four difficulty levels, with hints, flags, source views and walkthroughs (FR-14).
 
 ### 4.4 Legacy Application
 
@@ -100,8 +102,6 @@ Each phase delivers its labs at all four difficulty levels, with hints, flags an
 | # | Question / Risk | Owner | Priority |
 |---|-----------------|-------|----------|
 | 1 | L-13 (race condition) must be reliably exploitable with SQLite write locking; needs design check. | TBD | Medium |
-| 2 | Scoreboard: persist across events, or per-event reset/export (CSV)? | TBD | Low |
-| 3 | Walkthroughs/solutions: in-app, in docs, or not shipped? | TBD | Low |
 
 ## 9. Assumptions
 
