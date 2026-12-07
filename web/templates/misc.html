@@ -1,0 +1,41 @@
+{{define "scoreboard"}}{{template "head" .}}{{template "nav" .}}<div class="wrap">
+<h1>Scoreboard</h1>
+<table><tr><th>#</th><th>Player</th><th>Score</th><th>Solves</th></tr>
+{{range .D.rows}}<tr><td>{{.Rank}}</td><td>{{.Username}}</td><td>{{.Score}}</td><td>{{.Solves}}</td></tr>{{end}}
+</table>
+</div>{{template "foot" .}}{{end}}
+
+{{define "inbox"}}{{template "head" .}}{{template "nav" .}}<div class="wrap">
+<h1>Fake Inbox / Phone</h1>
+<p class="intro">Simulated email and SMS. OTPs and magic links your labs "deliver" land here.</p>
+<form method="post" action="/inbox/clear"><button type="submit">Clear inbox</button></form>
+{{range .D.msgs}}
+<div class="msg"><div class="meta">[{{.Channel}}] to {{.Recipient}} · {{.CreatedAt}}</div>
+<strong>{{.Subject}}</strong><div>{{.Body}}</div></div>
+{{else}}<p class="intro">No messages yet.</p>{{end}}
+</div>{{template "foot" .}}{{end}}
+
+{{define "source"}}{{template "head" .}}{{template "nav" .}}<div class="wrap">
+<h1>Source — {{.D.title}}</h1>
+<div><span class="pill">lab {{.D.lab}}</span> <span class="pill level-{{.D.level}}">{{.D.level}}</span></div>
+<h2>Vulnerable logic at this level</h2>
+<pre>{{.D.src}}</pre>
+<h2>Hints</h2>
+{{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+{{range .D.hints}}
+<div class="card">
+{{if .Unlocked}}<div>{{.Text}}</div>
+{{else}}<form method="post" action="/hint">
+<input type="hidden" name="lab" value="{{$.D.lab}}"><input type="hidden" name="level" value="{{$.D.level}}">
+<input type="hidden" name="idx" value="{{.Idx}}">
+<button type="submit">Unlock hint {{.Num}} (−{{$.D.cost}} pts)</button></form>{{end}}
+</div>
+{{end}}
+</div>{{template "foot" .}}{{end}}
+
+{{define "message"}}{{template "head" .}}{{template "nav" .}}<div class="wrap">
+<h1>{{.Title}}</h1>
+{{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+<div class="card">{{.D.msg}}</div>
+<p><a href="/dashboard">Back to labs</a></p>
+</div>{{template "foot" .}}{{end}}

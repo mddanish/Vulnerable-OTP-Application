@@ -1,78 +1,111 @@
 # Vulnerable OTP Application
 
-Vulnerable OTP Application created using PHP & Google OTP 
+A deliberately insecure training platform for learning **OTP and 2FA attack
+techniques**. DVWA-style, but focused entirely on one-time-password and
+two-factor authentication flaws. Each lab ships at four difficulty levels —
+**low**, **medium**, **high** and **impossible** (the secure reference) — with
+per-player flags, tiered hints, a source viewer, a fake inbox/phone for
+delivered codes, and a multi-player scoreboard.
 
-## Getting Started
+> ⚠️ This application is intentionally vulnerable. Run it only on an isolated,
+> trusted machine. It binds to `127.0.0.1` by default. Never expose it to the
+> public internet.
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
+Version 2 is a ground-up rewrite in **Go + SQLite** (single binary, no CGO).
+The original PHP application is preserved in [`legacy/`](legacy/).
+See [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) for the full specification
+and [`docs/walkthroughs/`](docs/walkthroughs/) for solutions.
 
-### Prerequisites
+## Quick start
 
-What things you need to install the application onto.
+### From source
 
-```
-1. Web Server (Apache recommended)
-2. PHP 7 and above
-3. Mysql or MariaDB
-```
-
-### Installing
-
-A step by step series of examples that tell you have to get the application running
-
-After installing Apache, PHP 7 and MariaDB, which I think that you know how to install, or else google about it.
-
-Setting up Application database.
-
-```
-Run SQL File vuln_otp.sql against MariaDB to create necessary Database, Table and Columns
+```bash
+go run .
 ```
 
-Adding Database details to application
+Then open <http://127.0.0.1:8080>. On first run the server prints an **admin
+password** and an **initial invite code** to the console. Use the invite code
+to register a player at `/register`; use the admin account at `/admin` to
+generate more invite codes and manage the event.
+
+Flags:
 
 ```
-Edit config > db_connection.php and details of Database connections details (Hostname, Username, Password, Database Name)
+-addr   address to listen on (default 127.0.0.1:8080)
+-db     path to the SQLite database file (default vulnotp.db)
 ```
 
-Open the Application in browser and have fun.
+Environment variables:
 
-## Running the tests
+```
+VULNOTP_ADMIN_USER    admin username (default "admin")
+VULNOTP_ADMIN_PASS    admin password (default: random, printed on first run)
+VULNOTP_FLAG_SECRET   HMAC secret for flags (default: generated and stored)
+```
 
-You can use Burp suite or Browser web developer mode to bypass OTP login.
-Remember to Register a test user before Bypassing it, and use Google Authenticator for OTP
+Reset everything by deleting the database file (`vulnotp.db`).
 
-## Application available ONLINE
+### With Docker
 
-Skip installation and setup and use the mention link hosted for testing OTP Bypass
-1. [Vulnerable OTP Application](http://otp-2fa.mohammeddanishamber.com)
-2. [Vulnerable OTP Application](https://otp-2fa.000webhostapp.com/)
+```bash
+docker build -t vulnotp .
+docker run --rm -p 127.0.0.1:8080:8080 vulnotp
+```
 
-TEST USER CREATED on APPLICATION for testing, or create new user if you want
+## Labs
 
-USERNAME: test
+**Phase 1**
 
-EMAIL: test@test.com
+| ID | Lab | Theme |
+|----|-----|-------|
+| L-01 | OTP Bypass via Response Tampering | Auth state trusts the client |
+| L-02 | OTP Brute Force | Missing / ineffective rate limit |
+| L-03 | Rate-Limit Bypass | Limit keyed on a spoofable identifier |
+| L-04 | OTP Reuse / No Expiry | Codes not consumed, superseded, or expired |
+| L-05 | OTP Leaked in Response | Code disclosed in body, comment, or header |
 
-PASSWORD: P@ssw0rd
+**Phase 2**
 
-SCAN the below use Google Authenticator for OTP generation and login and bypass
-GOOGLE OTP QR
+| ID | Lab | Theme |
+|----|-----|-------|
+| L-06 | Weak / Predictable OTP | Static, clock-derived, or too-short codes |
+| L-07 | TOTP Secret Exposure | Secret readable or derivable |
+| L-08 | Backup Code Flaws | Static, short, or reusable recovery codes |
+| L-09 | 2FA Step Skip | Protected route misses the OTP check |
+| L-10 | Password-Reset OTP IDOR | Reset not bound to the account |
 
-![TEST OTP-2FA](https://chart.googleapis.com/chart?chs=200x200&chld=M|0&cht=qr&chl=otpauth%3A%2F%2Ftotp%2Ftest%40test.com%3Fsecret%32REDZU7WZ45Z4OC%26issuer%3DOTP-2FA "TEST OTP-2FA")
+**Phase 3**
 
-DO NOT CRASH THE SEVER OR APPLICATION.
-PLAY SAFE.
+| ID | Lab | Theme |
+|----|-----|-------|
+| L-11 | Magic Link Token Flaws | Token forgeable, enumerable, or mis-issued |
+| L-12 | Remember-Device Cookie Tampering | Unsigned trusted-device cookie |
+| L-13 | Race Condition on OTP Verify | Non-atomic check-then-consume (TOCTOU) |
+| L-14 | Disable 2FA via CSRF | No CSRF token / no re-auth on disable |
 
-## Authors
+All 14 labs are now implemented.
 
-* **Mohammed Danish amber** - *Initial work* - [Mohammed Danish Amber](http://www.mohammeddanishamber.com)
+## How it works
+
+- **Platform auth is secure** (bcrypt, server-side sessions, invite-gated
+  registration). Only the labs are vulnerable, and only by design.
+- **Each player is isolated**: lab accounts, OTP state and rate counters are
+  keyed per player, so one player's attacks never affect another's.
+- **Flags are per-player** HMACs, so they cannot be shared. Submit them on the
+  dashboard to score; harder levels are worth more. Unlocking a hint costs
+  points.
+
+## Legacy application
+
+The original PHP + Google Authenticator app lives in [`legacy/`](legacy/) with
+its own [README](legacy/README.md). It is kept for reference and is not part of
+the v2 build.
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](https://github.com/mddanish/Vulnerable-OTP-Application/blob/master/LICENSE) file for details
+GNU General Public License v3.0 — see [LICENSE](LICENSE).
 
-## Acknowledgments
+## Author
 
-* Hat tip to anyone who's code was used
-* Inspiration
-* etc
+**Mohammed Danish Amber** — [mohammeddanishamber.com](http://www.mohammeddanishamber.com)

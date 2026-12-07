@@ -1,0 +1,12 @@
+{{define "head"}}<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{{.Title}}</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>{{end}}
+
+{{define "nav"}}<div class="topbar"><span class="brand">Vulnerable OTP</span>
+<a href="/dashboard">Labs</a><a href="/scoreboard">Scoreboard</a><a href="/inbox">Inbox</a>
+{{if .Player}}{{if .Player.IsAdmin}}<a href="/admin">Admin</a>{{end}}{{end}}
+<span class="spacer"></span>
+{{if .Player}}<span class="who">{{.Player.Username}}</span> <a href="/logout">Logout</a>{{end}}
+</div>{{end}}
+
+{{define "foot"}}</body></html>{{end}}

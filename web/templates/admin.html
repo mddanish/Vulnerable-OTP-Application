@@ -1,0 +1,35 @@
+{{define "admin"}}{{template "head" .}}{{template "nav" .}}<div class="wrap">
+<h1>Admin</h1>
+{{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+
+<h2>Event controls</h2>
+<div class="card">
+<a href="/admin/export.csv">Export scoreboard (CSV)</a>
+<form method="post" action="/admin/reset-scoreboard" onsubmit="return confirm('Reset all scores and hint unlocks?')">
+<button type="submit">Reset scoreboard</button></form>
+<form method="post" action="/admin/hint-cost">
+<label>Hint cost (points) <input name="cost" value="{{.D.cost}}" size="5"></label>
+<button type="submit">Save</button></form>
+</div>
+
+<h2>Invite codes</h2>
+<div class="card">
+<form method="post" action="/admin/invite"><button type="submit">Generate invite code</button></form>
+<table><tr><th>Code</th><th>Status</th></tr>
+{{range .D.invites}}<tr><td><code>{{.Code}}</code></td><td>{{if .UsedBy.Valid}}used{{else}}unused{{end}}</td></tr>{{end}}
+</table>
+</div>
+
+<h2>Players</h2>
+<table><tr><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+{{range .D.players}}<tr>
+<td>{{.Username}}</td>
+<td>{{if .IsAdmin}}admin{{else}}player{{end}}</td>
+<td>{{if .Banned}}<span class="bad">banned</span>{{else}}active{{end}}</td>
+<td>{{if not .IsAdmin}}
+<form method="post" action="/admin/ban" style="display:inline"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="banned" value="{{if .Banned}}0{{else}}1{{end}}"><button type="submit">{{if .Banned}}Unban{{else}}Ban{{end}}</button></form>
+<form method="post" action="/admin/delete" style="display:inline" onsubmit="return confirm('Delete {{.Username}}?')"><input type="hidden" name="id" value="{{.ID}}"><button type="submit">Delete</button></form>
+{{end}}</td>
+</tr>{{end}}
+</table>
+</div>{{template "foot" .}}{{end}}
