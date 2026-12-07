@@ -46,6 +46,12 @@ VULNOTP_FLAG_SECRET   HMAC secret for flags (default: generated and stored)
 
 Reset everything by deleting the database file (`vulnotp.db`).
 
+Demo data: run with `-seed` to populate 5 demo players (password `Passw0rd!`), 10 spare invite codes, and a sample scoreboard — handy for workshops. It runs once on an empty database.
+
+```bash
+go run . -seed
+```
+
 ### With Docker
 
 ```bash
