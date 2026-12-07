@@ -1,0 +1,24 @@
+{{define "dashboard"}}{{template "head" .}}{{template "nav" .}}<div class="wrap">
+<h1>Labs</h1>
+{{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+
+<form method="post" action="/submit" class="card">
+<strong>Submit a flag</strong><br>
+<label>Flag <input name="flag" placeholder="FLAG{...}" size="40" autocomplete="off"></label>
+<button type="submit">Submit</button>
+</form>
+
+<div class="grid">
+{{range .D.labs}}
+<div class="card lab-card">
+<h3>{{.Title}}</h3>
+<p>{{.Summary}}</p>
+<div>Current level: <span class="pill level-{{.Level}}">{{.Level}}</span></div>
+<div style="margin:8px 0">
+{{range $lv, $ok := .Solved}}{{if $ok}}<span class="solved">✓ {{$lv}}</span> {{end}}{{end}}
+</div>
+<a href="/lab/{{.ID}}/">Open lab →</a>
+</div>
+{{end}}
+</div>
+</div>{{template "foot" .}}{{end}}

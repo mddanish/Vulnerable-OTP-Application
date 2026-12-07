@@ -1,0 +1,4 @@
+/vulnotp
+*.db
+*.db-journal
+*.db-wal

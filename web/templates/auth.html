@@ -1,0 +1,22 @@
+{{define "login"}}{{template "head" .}}<div class="wrap">
+<h1>Vulnerable OTP — Sign in</h1>
+{{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+<form method="post" action="/login" class="card">
+<p><label>Username <input name="username" autocomplete="username"></label></p>
+<p><label>Password <input type="password" name="password" autocomplete="current-password"></label></p>
+<button type="submit">Sign in</button>
+</form>
+<p>Have an invite code? <a href="/register">Register</a>.</p>
+</div>{{template "foot" .}}{{end}}
+
+{{define "register"}}{{template "head" .}}<div class="wrap">
+<h1>Register</h1>
+{{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}
+<form method="post" action="/register" class="card">
+<p><label>Invite code <input name="invite"></label></p>
+<p><label>Username <input name="username" autocomplete="username"></label></p>
+<p><label>Password <input type="password" name="password" autocomplete="new-password"></label></p>
+<button type="submit">Create account</button>
+</form>
+<p>Already registered? <a href="/login">Sign in</a>.</p>
+</div>{{template "foot" .}}{{end}}
