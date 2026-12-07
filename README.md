@@ -75,7 +75,16 @@ docker run --rm -p 127.0.0.1:8080:8080 vulnotp
 | L-09 | 2FA Step Skip | Protected route misses the OTP check |
 | L-10 | Password-Reset OTP IDOR | Reset not bound to the account |
 
-Labs L-11 to L-14 arrive in Phase 3 (see the requirements document).
+**Phase 3**
+
+| ID | Lab | Theme |
+|----|-----|-------|
+| L-11 | Magic Link Token Flaws | Token forgeable, enumerable, or mis-issued |
+| L-12 | Remember-Device Cookie Tampering | Unsigned trusted-device cookie |
+| L-13 | Race Condition on OTP Verify | Non-atomic check-then-consume (TOCTOU) |
+| L-14 | Disable 2FA via CSRF | No CSRF token / no re-auth on disable |
+
+All 14 labs are now implemented.
 
 ## How it works
 

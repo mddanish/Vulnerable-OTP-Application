@@ -18,6 +18,13 @@ Phase 2 labs:
 - [L-09 — 2FA Step Skip](L-09.md)
 - [L-10 — Password-Reset OTP IDOR](L-10.md)
 
+Phase 3 labs:
+
+- [L-11 — Magic Link Token Flaws](L-11.md)
+- [L-12 — Remember-Device Cookie Tampering](L-12.md)
+- [L-13 — Race Condition on OTP Verify](L-13.md)
+- [L-14 — Disable 2FA via CSRF](L-14.md)
+
 Each lab has four levels: **low**, **medium**, **high** and **impossible**.
 The impossible level is the secure reference and awards no flag.
 

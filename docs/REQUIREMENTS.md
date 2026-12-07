@@ -99,9 +99,9 @@ Each phase delivers its labs at all four difficulty levels, with hints, flags, s
 
 ## 8. Open Questions & Risks
 
-| # | Question / Risk | Owner | Priority |
-|---|-----------------|-------|----------|
-| 1 | L-13 (race condition) must be reliably exploitable with SQLite write locking; needs design check. | TBD | Medium |
+| # | Question / Risk | Owner | Priority | Status |
+|---|-----------------|-------|----------|--------|
+| 1 | L-13 (race condition) must be reliably exploitable with SQLite write locking. | — | Medium | Resolved: the race is at the application layer (non-atomic check-then-consume across goroutines), not the DB. Vulnerable levels widen the TOCTOU window; impossible serialises it with a per-player mutex. |
 
 ## 9. Assumptions
 
