@@ -1,55 +1,118 @@
-:root {
-  --bg: #0f1420; --panel: #171e2e; --ink: #e7ecf5; --mut: #8c9bb5;
-  --line: #27324a; --accent: #5cc8ff; --good: #41d18a; --bad: #ff6b6b;
-  --low: #41d18a; --medium: #ffcf5c; --high: #ff8a5c; --impossible: #9b8cff;
+/* Vulnerable OTP — "race ops" editorial theme.
+   Self-hosted fonts (Anton / Barlow / JetBrains Mono). No build step. */
+@import url('/static/fonts/fonts.css');
+
+:root{
+  --page:#FAF7F2;
+  --ink:#1E1B18;
+  --line:#E2DBD0;
+  --muted:#8A8177;
+  --orange:#C94F2B;
+  --green:#2E7D5B;
+  --yellow:#E8B93B;
+  --yellow-ink:#8A6A10;
+  --asphalt:#3A3733;
+  --violet:#6B5BD1;
+  --card:#FFFDF8;
+  --soft:#EFE8DC;
+  --disp:"Anton",sans-serif;
+  --ui:"Barlow",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--page);color:var(--ink);font-family:var(--ui);font-size:14px;line-height:1.5}
+a{color:var(--orange);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+::selection{background:rgba(201,79,43,.18)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+h1{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 14px}
+h2{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+h3{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+p{margin:8px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--soft);padding:1px 6px;border-radius:2px}
+pre{font-family:var(--mono);font-size:12.5px;background:var(--asphalt);color:#EFE9DE;padding:14px 16px;border-radius:3px;overflow:auto;margin:10px 0}
+
+/* ---- top identity strip (platform nav) ---- */
+.topbar{display:flex;align-items:center;gap:20px;padding:14px 28px;background:var(--card);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.topbar .brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-size:22px;letter-spacing:.2em;text-transform:uppercase}
+.topbar .brand::before{content:"";width:24px;height:12px;background:
+  linear-gradient(var(--orange),var(--orange)) left top/24px 3px no-repeat,
+  linear-gradient(var(--orange),var(--orange)) left 5px/17px 3px no-repeat,
+  linear-gradient(var(--orange),var(--orange)) left 10px/10px 3px no-repeat}
+.topbar a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.topbar a:hover{color:var(--orange);text-decoration:none}
+.topbar .spacer{flex:1}
+.topbar .who{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+/* ---- lab sub-nav ---- */
+.labnav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.labnav a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+.wrap{max-width:1100px;margin:0 auto;padding:26px 28px 70px}
+
+/* ---- cards ---- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:4px}
+.lab-card{display:flex;flex-direction:column;gap:8px}
+.lab-card h3{font-size:14px}
+.lab-card p{color:var(--muted);margin:0;font-size:12.5px}
+
+/* ---- pills / stamps ---- */
+.pill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:2px 9px;border:1px solid var(--line);border-radius:2px;color:var(--muted)}
+.level-low{color:var(--green);border-color:var(--green)}
+.level-medium{color:var(--yellow-ink);border-color:var(--yellow);background:rgba(232,185,59,.14)}
+.level-high{color:var(--orange);border-color:var(--orange)}
+.level-impossible{color:#EFE9DE;background:var(--asphalt);border-color:var(--asphalt)}
+.solved{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--green)}
+
+/* ---- forms ---- */
+input,select{font-family:var(--mono);font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:var(--page);color:var(--ink)}
+input:focus{border-color:var(--orange)}
+label{display:inline-flex;gap:6px;align-items:center;margin:4px 10px 4px 0;font-size:12.5px}
+form{margin:12px 0}
+button{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;background:var(--ink);color:var(--page);border:1px solid var(--ink);padding:8px 16px;border-radius:2px;cursor:pointer;transition:background .15s,color .15s}
+button:hover{background:var(--orange);border-color:var(--orange);color:#FFFBF4}
+
+/* difficulty picker as corral chips */
+.levels{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.levels label{clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);background:var(--soft);padding:6px 18px;margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+/* picker chips keep readable ink text even though each carries a level-* class */
+.levels label.level-low,.levels label.level-medium,
+.levels label.level-high,.levels label.level-impossible{color:var(--ink);background:var(--soft);border:0}
+.levels label:hover{background:#E7DFD0}
+.levels input{accent-color:var(--orange)}
+.reset{margin-top:14px}
+.reset button{background:transparent;color:var(--orange);border:1px solid var(--orange)}
+.reset button:hover{background:var(--orange);color:#FFFBF4}
+
+/* ---- tables ---- */
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--line);font-weight:500}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:baseline}
+tr:last-child td{border-bottom:none}
+
+/* ---- status text ---- */
+.good{color:var(--green)}
+.bad{color:var(--orange);font-weight:600}
+.warn{color:var(--yellow-ink)}
+.intro{color:var(--muted);font-size:12.5px}
+
+/* ---- flag callout ---- */
+.flag{border-left:3px solid var(--green);background:rgba(46,125,91,.06);padding:14px 16px;margin:14px 0;font-size:12.5px}
+.flag code{background:var(--card);border:1px solid var(--line)}
+
+/* ---- inbox messages ---- */
+.msg{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px 14px;margin:10px 0}
+.msg .meta{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+
+/* ---- flash banner ---- */
+.flash{border-left:3px solid var(--orange);background:rgba(201,79,43,.05);padding:10px 14px;margin:12px 0;font-family:var(--mono);font-size:12px}
+
+@media (max-width:640px){
+  .topbar{padding:12px 18px;gap:12px}
+  .wrap{padding:20px 18px 60px}
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { max-width: 920px; margin: 0 auto; padding: 24px 20px 60px; }
-h1 { font-size: 22px; margin: 18px 0 14px; }
-h2 { font-size: 17px; margin: 22px 0 10px; color: var(--mut); text-transform: uppercase; letter-spacing: .05em; }
-.topbar {
-  display: flex; align-items: center; gap: 16px; padding: 12px 20px;
-  background: var(--panel); border-bottom: 1px solid var(--line);
-}
-.topbar .brand { font-weight: 700; }
-.topbar .spacer { flex: 1; }
-.topbar .who { color: var(--mut); }
-.labnav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
-  padding: 10px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
-.card, pre, .flag, .msg, table { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-.card { padding: 16px; margin: 12px 0; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-.lab-card h3 { margin: 0 0 6px; font-size: 16px; }
-.lab-card p { color: var(--mut); margin: 0 0 10px; }
-.pill { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #222c42; color: var(--mut); border: 1px solid var(--line); }
-.level-low { color: var(--low); } .level-medium { color: var(--medium); }
-.level-high { color: var(--high); } .level-impossible { color: var(--impossible); }
-.solved { color: var(--good); font-size: 12px; }
-input, button, select {
-  font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
-  background: #0c111c; color: var(--ink);
-}
-button { background: var(--accent); color: #05101c; border: 0; font-weight: 600; cursor: pointer; }
-button:hover { filter: brightness(1.08); }
-label { display: inline-flex; gap: 6px; align-items: center; margin: 4px 8px 4px 0; }
-form { margin: 10px 0; }
-.levels label { border: 1px solid var(--line); padding: 4px 10px; border-radius: 8px; }
-pre { padding: 12px; overflow: auto; }
-code { background: #0c111c; padding: 1px 5px; border-radius: 5px; }
-table { width: 100%; border-collapse: collapse; overflow: hidden; }
-th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
-th { color: var(--mut); font-weight: 600; }
-.good { color: var(--good); } .bad { color: var(--bad); }
-.flag { padding: 14px; margin: 14px 0; border-left: 3px solid var(--good); }
-.msg { padding: 12px; margin: 10px 0; }
-.msg .meta { color: var(--mut); font-size: 12px; margin-bottom: 4px; }
-.flash { padding: 10px 12px; border-radius: 8px; margin: 10px 0; background: #2a2135; border: 1px solid var(--line); }
-.intro { color: var(--mut); }
-.warn { color: var(--high); }
-.reset button { background: #3a2530; color: var(--bad); }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
