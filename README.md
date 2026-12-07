@@ -1,5 +1,7 @@
 # Vulnerable OTP Application
 
+> **Note:** The original PHP application has moved to the [`legacy/`](legacy/) folder. Version 2 (Go + SQLite) is in progress; see [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md). The instructions below apply to the legacy application.
+
 Vulnerable OTP Application created using PHP & Google OTP 
 
 ## Getting Started

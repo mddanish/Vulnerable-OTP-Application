@@ -1,6 +1,6 @@
 # Vulnerable OTP Application v2 — Requirements Document
 
-**Version**: 1.0
+**Version**: 1.1
 **Date**: 2026-12-07
 **Status**: Draft
 
@@ -14,7 +14,7 @@ A rewrite of the original PHP OTP-bypass lab as a self-contained Go training pla
 
 - Teach OTP/2FA attack techniques from beginner to advanced level.
 - Run with a single command (binary or Docker) on Linux, macOS and Windows.
-- Success: all 14 labs work at all 4 difficulty levels, flags validate correctly, and the scoreboard works for multiple concurrent players.
+- Success: all 14 labs, delivered over three release phases, work at all 4 difficulty levels, flags validate correctly, and the scoreboard works for multiple concurrent players.
 
 ## 3. Users & Stakeholders
 
@@ -39,7 +39,7 @@ A rewrite of the original PHP OTP-bypass lab as a self-contained Go training pla
 - **FR-10**: Players can reset their own lab state. The admin can reset all state.
 - **FR-11**: An admin panel provides player list, ban/delete, scoreboard reset and hint-cost settings.
 
-### 4.2 Labs (all in MVP)
+### 4.2 Labs
 
 | ID | Lab |
 |----|-----|
@@ -57,6 +57,20 @@ A rewrite of the original PHP OTP-bypass lab as a self-contained Go training pla
 | L-12 | Remember-device cookie tampering |
 | L-13 | Race condition on OTP verification |
 | L-14 | 2FA disable without re-authentication (CSRF) |
+
+### 4.3 Release Phases
+
+| Phase | Scope |
+|-------|-------|
+| Phase 1 (MVP) | Full platform (FR-01 to FR-11), Docker image, and labs L-01 to L-05 |
+| Phase 2 | Labs L-06 to L-10 |
+| Phase 3 | Labs L-11 to L-14 |
+
+Each phase delivers its labs at all four difficulty levels, with hints, flags and source views.
+
+### 4.4 Legacy Application
+
+- **FR-12**: The original PHP application is kept, unchanged, in the `legacy/` folder for reference. It is not part of the v2 build.
 
 ## 5. Non-Functional Requirements
 
@@ -84,13 +98,11 @@ A rewrite of the original PHP OTP-bypass lab as a self-contained Go training pla
 
 | # | Question / Risk | Owner | Priority |
 |---|-----------------|-------|----------|
-| 1 | 14 labs × 4 levels is a large MVP. Should it be released in phases? | TBD | High |
-| 2 | Old PHP code: delete, or move to a `legacy/` folder or branch? | TBD | Medium |
-| 3 | L-13 (race condition) must be reliably exploitable with SQLite write locking; needs design check. | TBD | Medium |
-| 4 | Player registration: open, or invite code set by the admin? | TBD | Medium |
-| 5 | Scoreboard: persist across events, or per-event reset/export (CSV)? | TBD | Low |
-| 6 | Walkthroughs/solutions: in-app, in docs, or not shipped? | TBD | Low |
-| 7 | UI: server-rendered templates or SPA? (Templates recommended for simplicity.) | TBD | Low |
+| 1 | L-13 (race condition) must be reliably exploitable with SQLite write locking; needs design check. | TBD | Medium |
+| 2 | Player registration: open, or invite code set by the admin? | TBD | Medium |
+| 3 | Scoreboard: persist across events, or per-event reset/export (CSV)? | TBD | Low |
+| 4 | Walkthroughs/solutions: in-app, in docs, or not shipped? | TBD | Low |
+| 5 | UI: server-rendered templates or SPA? (Templates recommended for simplicity.) | TBD | Low |
 
 ## 9. Assumptions
 
