@@ -111,6 +111,19 @@ tr:last-child td{border-bottom:none}
 /* ---- flash banner ---- */
 .flash{border-left:3px solid var(--orange);background:rgba(201,79,43,.05);padding:10px 14px;margin:12px 0;font-family:var(--mono);font-size:12px}
 
+/* ---- scenario brief ---- */
+.brief{border-left:3px solid var(--violet);background:rgba(107,91,209,.05);padding:12px 16px;margin:0 0 18px;border-radius:0 3px 3px 0}
+.brief-co{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);font-weight:700}
+.brief-tgt{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--muted);margin:3px 0 7px}
+.brief p{font-size:13px;color:var(--ink);line-height:1.55}
+
+/* ---- employee record ---- */
+.profile{margin:14px 0}
+.profile h3{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:12.5px}
+.kv dt{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kv dd{color:var(--ink)}
+
 @media (max-width:640px){
   .topbar{padding:12px 18px;gap:12px}
   .wrap{padding:20px 18px 60px}

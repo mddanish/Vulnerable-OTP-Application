@@ -19,7 +19,6 @@ type Config struct {
 	AdminUser string
 	AdminPass string
 	Secret    string
-	Seed      bool // insert demo players, invites and solves on startup
 }
 
 // Run opens the database, seeds the admin and an initial invite, and serves.
@@ -47,9 +46,6 @@ func Run(cfg Config) error {
 	}
 	seedAdmin(store, cfg.AdminUser, cfg.AdminPass)
 	ensureInitialInvite(store)
-	if cfg.Seed {
-		seedDemo(store)
-	}
 
 	rn, err := newRenderer()
 	if err != nil {
