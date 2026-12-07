@@ -1,6 +1,6 @@
 # Vulnerable OTP Application v2 — Requirements Document
 
-**Version**: 1.1
+**Version**: 1.2
 **Date**: 2026-12-07
 **Status**: Draft
 
@@ -27,7 +27,7 @@ A rewrite of the original PHP OTP-bypass lab as a self-contained Go training pla
 
 ### 4.1 Platform
 
-- **FR-01**: Players can register and log in to the platform. Platform authentication is secure and separate from the vulnerable lab code.
+- **FR-01**: Players can register with an invite code set by the admin, then log in to the platform. Platform authentication is secure and separate from the vulnerable lab code.
 - **FR-02**: Each player has isolated lab state (lab users, OTPs, rate-limit counters), so one player's attacks do not affect another player.
 - **FR-03**: Each lab has four difficulty levels: Low, Medium, High and Impossible. Impossible is the secure reference implementation and has no flag.
 - **FR-04**: Solving a lab at a given level reveals a flag. Flags are unique per player (for example, an HMAC of player + lab + level) to prevent flag sharing.
@@ -37,7 +37,7 @@ A rewrite of the original PHP OTP-bypass lab as a self-contained Go training pla
 - **FR-08**: A source viewer shows the handler code for the current level, including the Impossible (fixed) version.
 - **FR-09**: A fake inbox / fake phone page shows delivered email and SMS OTPs and magic links per player.
 - **FR-10**: Players can reset their own lab state. The admin can reset all state.
-- **FR-11**: An admin panel provides player list, ban/delete, scoreboard reset and hint-cost settings.
+- **FR-11**: An admin panel provides player list, ban/delete, scoreboard reset, hint-cost settings and invite-code management.
 
 ### 4.2 Labs
 
@@ -78,7 +78,8 @@ Each phase delivers its labs at all four difficulty levels, with hints, flags an
 - **NFR-02 Security**: Binds to `127.0.0.1` by default; prints a warning when bound to other interfaces. Platform auth, scoring and flag secrets are hardened.
 - **NFR-03 Performance**: Supports about 50 concurrent players (classroom/workshop). Brute-force labs must not stall the server.
 - **NFR-04 Reset**: Deleting the database file restores a clean state. Seed data loads on first run.
-- **NFR-05 Extensibility**: Each lab is a self-contained module (handlers, templates, hints, metadata) so new labs are easy to add.
+- **NFR-05 UI**: Server-rendered Go `html/template` pages, embedded in the binary. No SPA framework or frontend build step.
+- **NFR-06 Extensibility**: Each lab is a self-contained module (handlers, templates, hints, metadata) so new labs are easy to add.
 
 ## 6. Constraints
 
@@ -99,10 +100,8 @@ Each phase delivers its labs at all four difficulty levels, with hints, flags an
 | # | Question / Risk | Owner | Priority |
 |---|-----------------|-------|----------|
 | 1 | L-13 (race condition) must be reliably exploitable with SQLite write locking; needs design check. | TBD | Medium |
-| 2 | Player registration: open, or invite code set by the admin? | TBD | Medium |
-| 3 | Scoreboard: persist across events, or per-event reset/export (CSV)? | TBD | Low |
-| 4 | Walkthroughs/solutions: in-app, in docs, or not shipped? | TBD | Low |
-| 5 | UI: server-rendered templates or SPA? (Templates recommended for simplicity.) | TBD | Low |
+| 2 | Scoreboard: persist across events, or per-event reset/export (CSV)? | TBD | Low |
+| 3 | Walkthroughs/solutions: in-app, in docs, or not shipped? | TBD | Low |
 
 ## 9. Assumptions
 
