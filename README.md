@@ -53,7 +53,9 @@ docker build -t vulnotp .
 docker run --rm -p 127.0.0.1:8080:8080 vulnotp
 ```
 
-## Phase 1 labs
+## Labs
+
+**Phase 1**
 
 | ID | Lab | Theme |
 |----|-----|-------|
@@ -63,7 +65,17 @@ docker run --rm -p 127.0.0.1:8080:8080 vulnotp
 | L-04 | OTP Reuse / No Expiry | Codes not consumed, superseded, or expired |
 | L-05 | OTP Leaked in Response | Code disclosed in body, comment, or header |
 
-Labs L-06 to L-14 arrive in Phases 2 and 3 (see the requirements document).
+**Phase 2**
+
+| ID | Lab | Theme |
+|----|-----|-------|
+| L-06 | Weak / Predictable OTP | Static, clock-derived, or too-short codes |
+| L-07 | TOTP Secret Exposure | Secret readable or derivable |
+| L-08 | Backup Code Flaws | Static, short, or reusable recovery codes |
+| L-09 | 2FA Step Skip | Protected route misses the OTP check |
+| L-10 | Password-Reset OTP IDOR | Reset not bound to the account |
+
+Labs L-11 to L-14 arrive in Phase 3 (see the requirements document).
 
 ## How it works
 

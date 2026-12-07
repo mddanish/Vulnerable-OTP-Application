@@ -10,6 +10,14 @@ Phase 1 labs:
 - [L-04 — OTP Reuse / No Expiry](L-04.md)
 - [L-05 — OTP Leaked in Response](L-05.md)
 
+Phase 2 labs:
+
+- [L-06 — Weak / Predictable OTP](L-06.md)
+- [L-07 — TOTP Secret Exposure](L-07.md)
+- [L-08 — Backup Code Flaws](L-08.md)
+- [L-09 — 2FA Step Skip](L-09.md)
+- [L-10 — Password-Reset OTP IDOR](L-10.md)
+
 Each lab has four levels: **low**, **medium**, **high** and **impossible**.
 The impossible level is the secure reference and awards no flag.
 
