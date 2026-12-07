@@ -104,7 +104,7 @@ func newLab11(env Env) http.Handler {
 			}
 		}
 		if who == l11Victim {
-			Page(w, id, "L-11 — Login", lv, `<p class="good">Logged in as the victim via magic link.</p>`+flagBox(env.Flag(pid, id, lv)))
+			Page(w, id, "L-11 — Login", lv, `<p class="good">Logged in as the victim via magic link.</p>`+ProfileCard(l11Victim)+flagBox(env.Flag(pid, id, lv)))
 			return
 		}
 		if who != "" {

@@ -109,10 +109,10 @@ func Page(w http.ResponseWriter, labID, title, level, body string) {
 <a href="/lab/%s/">Lab home</a>
 <a href="/source?lab=%s&amp;level=%s">Source</a>
 <a href="/inbox">Inbox</a>
-</nav><h1>%s</h1>%s</div></body></html>`,
+</nav><h1>%s</h1>%s%s</div></body></html>`,
 		html.EscapeString(title), html.EscapeString(labID),
 		html.EscapeString(level), html.EscapeString(level),
-		labID, labID, level, html.EscapeString(title), body)
+		labID, labID, level, html.EscapeString(title), ScenarioBanner(labID), body)
 }
 
 // LevelPicker renders the difficulty selector form for a lab landing page.

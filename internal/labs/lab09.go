@@ -100,7 +100,7 @@ func newLab09(env Env) http.Handler {
 			return
 		}
 		if lv == Medium {
-			Page(w, id, "L-09 — Account", lv, `<p class="good">In — otp_ok was set at the password step.</p>`+flagBox(env.Flag(pid, id, lv)))
+			Page(w, id, "L-09 — Account", lv, `<p class="good">In — otp_ok was set at the password step.</p>`+ProfileCard("you@corp.test")+flagBox(env.Flag(pid, id, lv)))
 			return
 		}
 		if lv == Impossible {
@@ -115,7 +115,7 @@ func newLab09(env Env) http.Handler {
 		lv := env.Level(pid, id)
 		if lv == High {
 			// BUG: this protected route forgot the otp_ok check.
-			Page(w, id, "L-09 — Data", lv, `<p class="good">Protected data — and this route forgot to check 2FA.</p>`+flagBox(env.Flag(pid, id, lv)))
+			Page(w, id, "L-09 — Data", lv, `<p class="good">Protected data — and this route forgot to check 2FA.</p>`+CompanyPanel()+flagBox(env.Flag(pid, id, lv)))
 			return
 		}
 		if !otpOK(pid, lv) {

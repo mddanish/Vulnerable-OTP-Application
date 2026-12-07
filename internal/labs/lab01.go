@@ -124,7 +124,7 @@ func newLab01(env Env) http.Handler {
 			Page(w, id, "L-01 — Account", lv, `<p class="good">You are in — but only because the OTP compare succeeded server-side. No flag at this level.</p>`)
 			return
 		}
-		Page(w, id, "L-01 — Account", lv, `<p class="good">Welcome back, alice.</p>`+flagBox(env.Flag(pid, id, lv)))
+		Page(w, id, "L-01 — Account", lv, `<p class="good">Welcome back, Alice.</p>`+ProfileCard(victim)+flagBox(env.Flag(pid, id, lv)))
 	})
 
 	return mux

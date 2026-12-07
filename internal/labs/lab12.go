@@ -97,7 +97,7 @@ func newLab12(env Env) http.Handler {
 			return
 		}
 		if who == l12Victim && lv != Impossible {
-			Page(w, id, "L-12 — Account", lv, `<p class="good">Trusted as the victim via a forged cookie.</p>`+flagBox(env.Flag(pid, id, lv)))
+			Page(w, id, "L-12 — Account", lv, `<p class="good">Trusted as the victim via a forged cookie.</p>`+ProfileCard(l12Victim)+flagBox(env.Flag(pid, id, lv)))
 			return
 		}
 		Page(w, id, "L-12 — Account", lv, fmt.Sprintf(`<p class="good">Trusted device for %s.</p>`, E(who)))
